@@ -147,7 +147,7 @@ Files to update:
 `.github/dependabot.yml` has no placeholders and works as is. Two things it relies on are set outside the file:
 - Dependabot security updates are a repository setting (Settings > Advanced Security). Enable them on the new repository.
 - The `nix` ecosystem updates `flake.lock` inputs only; it has no security updates.
-- The `nix` ecosystem does not run on private repositories (as of 2026-10). For a private repository, remove the `nix` entry and update `flake.lock` with a [DeterminateSystems/update-flake-lock](https://github.com/DeterminateSystems/update-flake-lock) workflow instead.
+- The `nix` ecosystem does not run on private repositories (as of 2026-10). For a private repository, remove the `nix` entry and update `flake.lock` with a workflow that calls the [gh-manage `actions/update-flake-lock`](https://github.com/usadamasa/gh-manage/tree/main/actions/update-flake-lock) composite action instead. Pass it a PAT (such as `GH_AUTOMATION_TOKEN`) as `token`, since CI does not run on PRs created with `GITHUB_TOKEN`.
 
 ## License
 
