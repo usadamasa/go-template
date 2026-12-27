@@ -91,6 +91,7 @@ lint 構成は Claude Code plugin [go-arch-metrics](https://github.com/usadamasa
 |---|---|---|
 | CI (`ci.yaml`) | PR, merge group | テスト､リント (+ セキュリティ)､アーキテクチャリント､actions-lock 検証 |
 | tagpr (`tagpr.yaml`) | main push | リリースPR作成､タグ付け､GoReleaser でリリース |
+| dependabot-auto-merge (`dependabot-auto-merge.yaml`) | Dependabot の PR | patch・minor と `flake.lock` の更新に auto-merge を予約 (major は手動) |
 | Nix cache (`nix-cache.yaml`) | main push, 週次, 手動 | PR の CI が戻す nix store のキャッシュを default branch で保存 |
 
 GitHub Actions は `uses:` にタグを書き、対応するコミット SHA を `.github/workflows/actions.lock` に記録している｡
@@ -98,11 +99,15 @@ GitHub Actions は `uses:` にタグを書き、対応するコミット SHA を
 
 ### 必要な GitHub リポジトリ設定
 
-tagpr と GoReleaser が動作するために以下の Secret の設定が必要:
+tagpr､GoReleaser､Dependabot の自動マージが動作するために以下の Secret の設定が必要:
 
 | 種類 | 名前 | 説明 |
 |---|---|---|
 | Secret | `TAGPR_PRIVATE_KEY` | tagpr 用 GitHub App の Private Key |
+| Dependabot secret | `DEPENDABOT_AUTOMERGE_TOKEN` | Dependabot の PR に auto-merge を予約する fine-grained PAT |
+
+自動マージには､リポジトリの auto-merge の有効化と､main の ruleset で `ci-status-check` を必須チェックにすることも要る｡
+必須チェックが無いと､CI の結果を待たずにマージされる｡
 
 App ID は秘密情報ではないため `tagpr.yaml` に直接書いてあり､リポジトリごとの
 Variable 設定は不要｡`GITHUB_TOKEN` は GitHub Actions が自動的に提供するため設定不要｡
