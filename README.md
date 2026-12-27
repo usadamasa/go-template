@@ -57,6 +57,9 @@ task lint
 # Security checks (govulncheck, gosec)
 task lint:sec
 
+# Reachable vulnerabilities only (part of lint:sec, also run weekly)
+task vulncheck
+
 # Architecture lint (go-arch-lint, analyze-arch-lint, analyze-modularity)
 task arch-lint
 
@@ -92,6 +95,7 @@ lint 構成は Claude Code plugin [go-arch-metrics](https://github.com/usadamasa
 | CI (`ci.yaml`) | PR, merge group | テスト､リント (+ セキュリティ)､アーキテクチャリント､actions-lock 検証 |
 | tagpr (`tagpr.yaml`) | main push | リリースPR作成､タグ付け､GoReleaser でリリース |
 | dependabot-auto-merge (`dependabot-auto-merge.yaml`) | Dependabot の PR | patch・minor と `flake.lock` の更新に auto-merge を予約 (major は手動) |
+| vulncheck (`vulncheck.yaml`) | 週次, 手動 | `task vulncheck` で到達する脆弱性を検査 (合否)､`task vulncheck:module` の結果を job summary に表示 |
 | Nix cache (`nix-cache.yaml`) | main push, 週次, 手動 | PR の CI が戻す nix store のキャッシュを default branch で保存 |
 
 GitHub Actions は `uses:` にタグを書き、対応するコミット SHA を `.github/workflows/actions.lock` に記録している｡

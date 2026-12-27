@@ -47,8 +47,19 @@ tasks:
   lint:sec:
     desc: Run security checks (govulncheck, gosec)
     cmds:
-      - govulncheck ./...
+      - task: vulncheck
       - gosec -quiet ./...
+
+  vulncheck:
+    desc: Run govulncheck in symbol mode (called by lint:sec, CI and the weekly vulncheck workflow)
+    cmds:
+      - govulncheck ./...
+
+  vulncheck:module:
+    desc: Run govulncheck in module mode (shown by the weekly vulncheck workflow, not a gate)
+    # 到達しない修正版無しの脆弱性でも落ちるため、合否には入れない
+    cmds:
+      - govulncheck -scan module
 
   arch-lint:
     desc: Check package dependency direction and the health of the arch-lint config itself

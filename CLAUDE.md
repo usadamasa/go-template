@@ -22,6 +22,7 @@ task build          # Build the binary
 task test           # Run tests with race detection
 task lint           # Run yamllint and golangci-lint
 task lint:sec       # Run govulncheck and gosec
+task vulncheck      # Run govulncheck only (symbol mode, the pass/fail gate)
 task arch-lint      # go-arch-lint + analyze-arch-lint + analyze-modularity
 task format         # Format code (go mod tidy, goimports, go fmt)
 task dev            # format + lint + test
@@ -80,6 +81,7 @@ The lint setup follows the `go-arch-metrics` plugin
 ## CI/CD
 
 - **CI Workflow**: Runs on PRs - test, lint (+ security), architecture lint, actions-lock verify
+- **Vulncheck Workflow**: Runs weekly - `task vulncheck` decides pass/fail; `task vulncheck:module` is only shown in the job summary
 - **TagPR Workflow**: Runs on main push - creates release PRs and GitHub releases
 - Uses the Nix devShell (`flake.nix` / `flake.lock`) for tool version management, loaded in CI by the shared `usadamasa/gh-manage/actions/setup-nix@main` action
 - GitHub Actions are written as tags in `uses:` and locked to commit SHAs in `.github/workflows/actions.lock`
