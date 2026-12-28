@@ -81,7 +81,7 @@ The lint setup follows the `go-arch-metrics` plugin
 ## CI/CD
 
 - **CI Workflow**: Runs on PRs - test, lint (+ security), architecture lint, actions-lock verify
-- **Vulncheck Workflow**: Runs weekly - `task vulncheck` decides pass/fail; `task vulncheck:module` is only shown in the job summary
+- **Vulncheck Workflow**: Runs weekly - `task vulncheck` decides pass/fail; `task vulncheck:module` and `task vulncheck:binary` (the goreleaser build scanned in binary mode) are only shown in the job summary
 - **TagPR Workflow**: Runs on main push - creates release PRs and GitHub releases
 - **PR Labels Workflow**: Runs on PRs - copies the kind label (`bug`, `enhancement`, ...) from the issues a PR closes
 - Uses the Nix devShell (`flake.nix` / `flake.lock`) for tool version management, loaded in CI by the shared `usadamasa/gh-manage/actions/setup-nix@main` action

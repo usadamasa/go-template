@@ -96,7 +96,7 @@ lint 構成は Claude Code plugin [go-arch-metrics](https://github.com/usadamasa
 | tagpr (`tagpr.yaml`) | main push | リリースPR作成､タグ付け､GoReleaser でリリース |
 | pr-labels (`pr-labels.yaml`) | PR | PR が閉じる issue の種類のラベルを PR へ写す (バージョンの上がり方とリリースノートの分類に使う) |
 | dependabot-auto-merge (`dependabot-auto-merge.yaml`) | Dependabot の PR | patch・minor と `flake.lock` の更新に auto-merge を予約 (major は手動) |
-| vulncheck (`vulncheck.yaml`) | 週次, 手動 | `task vulncheck` で到達する脆弱性を検査 (合否)､`task vulncheck:module` の結果を job summary に表示 |
+| vulncheck (`vulncheck.yaml`) | 週次, 手動 | `task vulncheck` で到達する脆弱性を検査 (合否)､`task vulncheck:module` と `task vulncheck:binary` (goreleaser でビルドしたバイナリの検査) の結果を job summary に表示 |
 | Nix cache (`nix-cache.yaml`) | main push, 週次, 手動 | PR の CI が戻す nix store のキャッシュを default branch で保存 |
 
 GitHub Actions は `uses:` にタグを書き、対応するコミット SHA を `.github/workflows/actions.lock` に記録している｡
