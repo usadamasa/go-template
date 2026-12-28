@@ -83,11 +83,21 @@ The lint setup follows the `go-arch-metrics` plugin
 - **CI Workflow**: Runs on PRs - test, lint (+ security), architecture lint, actions-lock verify
 - **Vulncheck Workflow**: Runs weekly - `task vulncheck` decides pass/fail; `task vulncheck:module` is only shown in the job summary
 - **TagPR Workflow**: Runs on main push - creates release PRs and GitHub releases
+- **PR Labels Workflow**: Runs on PRs - copies the kind label (`bug`, `enhancement`, ...) from the issues a PR closes
 - Uses the Nix devShell (`flake.nix` / `flake.lock`) for tool version management, loaded in CI by the shared `usadamasa/gh-manage/actions/setup-nix@main` action
 - GitHub Actions are written as tags in `uses:` and locked to commit SHAs in `.github/workflows/actions.lock`
   by `gh actions-lock` (run it after changing a version, and commit the lockfile with the workflow)
 - GoReleaser for cross-platform builds
 - Dependabot opens weekly PRs for `go.mod`, GitHub Actions, and `flake.lock` (see `.github/dependabot.yml`)
+
+### PR Labels
+
+PR labels decide the next version (`minorLabels` in `.tagpr`) and the release note categories (`.github/release.yml`).
+
+- Write `Closes #N` in the PR body, one line per issue
+- For a PR that closes no issue, add the kind label with `gh pr create --label` (see the `github-ops:labeling-github-issues` skill)
+- `enhancement` bumps the minor version. Add `breaking-change` to a PR that breaks compatibility (also minor before 1.0)
+- Label a PR that only changes CI or the dev environment `refactor`, not `enhancement`, so it does not bump the minor version
 
 ## Template Placeholders
 
