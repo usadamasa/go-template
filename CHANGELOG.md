@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.1.1](https://github.com/usadamasa/go-template/compare/v0.1.0...v0.1.1) - 2026-12-31
+
+### Dependencies
+- chore(deps): Bump codecov/codecov-action from 7.1.1 to 7.2.0 by @dependabot[bot] in https://github.com/usadamasa/go-template/pull/73
+- chore(deps): Bump go-arch-metrics from `66c78d2` to `c4facb0` by @dependabot[bot] in https://github.com/usadamasa/go-template/pull/72
+- chore(deps): Bump nixpkgs from `23bf328` to `08188e7` by @dependabot[bot] in https://github.com/usadamasa/go-template/pull/74
+
 ## [v0.1.0](https://github.com/usadamasa/go-template/compare/v0.0.7...v0.1.0) - 2026-12-28
 
 ### Features
