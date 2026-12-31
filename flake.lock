@@ -4,14 +4,15 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "patch-go": "patch-go"
       },
       "locked": {
-        "lastModified": 1797741058,
-        "narHash": "sha256-5TkMLGdtybQw+NhmrBwZqEKB6wBRqyyxcG32S6QL4Y4=",
+        "lastModified": 1798466892,
+        "narHash": "sha256-f/R0qhYV3Sf4eL5/RQBucqHf2xfpnThBl44SZKyBvVY=",
         "owner": "usadamasa",
         "repo": "go-arch-metrics",
-        "rev": "66c78d2457e6ad8bb6999c5383ee80b841e9bb7a",
+        "rev": "c4facb06046557bcbfe02b2bb011c1cf26b1c7d9",
         "type": "github"
       },
       "original": {
@@ -33,6 +34,23 @@
         "owner": "NixOS",
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "patch-go": {
+      "locked": {
+        "dir": "nix/patch-go",
+        "lastModified": 1798416637,
+        "narHash": "sha256-YvocuCa7jo0JhdERQ+rFbIOq4LEK1c3IXhVU7A9SyfU=",
+        "owner": "usadamasa",
+        "repo": "gh-manage",
+        "rev": "e555d0d97341f7ea146529be308a8ceca0245ba3",
+        "type": "github"
+      },
+      "original": {
+        "dir": "nix/patch-go",
+        "owner": "usadamasa",
+        "repo": "gh-manage",
         "type": "github"
       }
     },
